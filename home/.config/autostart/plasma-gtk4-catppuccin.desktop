@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Restore Plasma GTK4 Theme (Plasma)
+Comment=Restores KDE Plasma ~/.config/gtk-4.0/gtk.css and breeze-dark icons when logging into KDE Plasma
+Exec=/home/xoviax/.config/caelestia/scripts/switch-gtk4-theme.sh plasma
+OnlyShowIn=KDE;
+X-KDE-Autostart-Phase=1
+NoDisplay=true

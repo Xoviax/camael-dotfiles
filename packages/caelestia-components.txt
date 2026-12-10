@@ -1,0 +1,24 @@
+# Enabled upstream caelestia-dots components (from ~/.local/state/caelestia/dots-state.json)
+hypr
+fish
+foot
+fastfetch
+btop
+micro
+thunar
+starship
+firefox
+gtk
+qt
+auth
+network
+bluetooth
+pipewire
+clipboard
+fonts
+tools
+vscodium
+nvim
+discord
+uwsm
+zen

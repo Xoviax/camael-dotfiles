@@ -1,0 +1,16 @@
+# Extra packages used by this laptop's custom Caelestia scripts & desktop setup
+# (in addition to packages installed by `caelestia install`)
+kitty
+nautilus
+rofi
+fuzzel
+sddm
+zsh
+cava
+htop
+nvtop
+python
+ffmpeg
+libnotify
+lua
+ttf-meslo-nerd
