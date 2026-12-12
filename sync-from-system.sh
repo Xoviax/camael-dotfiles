@@ -17,7 +17,7 @@ cp -a "$HOME/.config/alsa-card-profile/mixer/paths/analog-output-headphones.conf
     "$REPO_DIR/home/.config/alsa-card-profile/mixer/paths/"
 cp -a "$HOME/.config/autostart/plasma-gtk4-catppuccin.desktop" \
     "$REPO_DIR/home/.config/autostart/"
-cp -a "$HOME/.config/caelestia/"{cli.json,hypr-user.lua,hypr-vars.lua,user-config.fish} \
+cp -a "$HOME/.config/caelestia/"{cli.json,hypr-user.lua,hypr-vars.lua,shell.json,user-config.fish} \
     "$REPO_DIR/home/.config/caelestia/"
 cp -a "$HOME/.config/caelestia/scripts/"{aesthetic-toggles.sh,keybinds-cheatsheet.py,keybinds-cheatsheet.rasi,keybinds-menu.py,launch-kitty.sh,switch-gtk4-theme.sh,sync-nautilus-icons.py,sync-sddm.sh,theme-menu.py} \
     "$REPO_DIR/home/.config/caelestia/scripts/"
@@ -27,6 +27,11 @@ cp -a "$HOME/.config/gtk-4.0/"{gtk-catppuccin.css,settings-catppuccin.ini} \
     "$REPO_DIR/home/.config/gtk-4.0/"
 cp -a "$HOME/.config/kitty/"{kitty.conf,mocha.conf} \
     "$REPO_DIR/home/.config/kitty/"
+if [[ -d "$HOME/.config/quickshell/caelestia" ]]; then
+    rm -rf "$REPO_DIR/home/.config/quickshell/caelestia"
+    mkdir -p "$REPO_DIR/home/.config/quickshell"
+    cp -a "$HOME/.config/quickshell/caelestia" "$REPO_DIR/home/.config/quickshell/"
+fi
 cp -a "$HOME/.config/systemd/user/"{caelestia-sddm-sync.path,caelestia-sddm-sync.service,msi-rgb-caelestia.path,msi-rgb-caelestia.service,msi-rgb-restore.service} \
     "$REPO_DIR/home/.config/systemd/user/"
 cp -a "$HOME/.config/uwsm/env-hyprland" \

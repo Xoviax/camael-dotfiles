@@ -62,19 +62,25 @@ backup_and_copy() {
     local dst_dir
     dst_dir="$(dirname "$dst")"
 
-    if [[ -e "$dst" && ! -L "$dst" ]] && ! cmp -s "$src" "$dst"; then
-        local rel="${dst#"$HOME/"}"
-        if [[ "$DRY_RUN" -eq 1 ]]; then
-            printf '[dry-run] backup %s -> %s/%s\n' "$dst" "$BACKUP_DIR" "$rel"
-        else
-            mkdir -p "$BACKUP_DIR/$(dirname "$rel")"
-            cp -a "$dst" "$BACKUP_DIR/$rel"
-            BACKUP_CREATED=1
+    if [[ -e "$dst" && ! -L "$dst" ]]; then
+        if [[ -L "$src" || -d "$dst" ]] || ! cmp -s "$src" "$dst"; then
+            local rel="${dst#"$HOME/"}"
+            if [[ "$DRY_RUN" -eq 1 ]]; then
+                printf '[dry-run] backup %s -> %s/%s\n' "$dst" "$BACKUP_DIR" "$rel"
+            else
+                mkdir -p "$BACKUP_DIR/$(dirname "$rel")"
+                cp -a "$dst" "$BACKUP_DIR/$rel"
+                BACKUP_CREATED=1
+            fi
         fi
     fi
 
     run mkdir -p "$dst_dir"
-    run cp -a "$src" "$dst"
+    if [[ -L "$src" ]]; then
+        run ln -sfn "$(readlink "$src")" "$dst"
+    else
+        run cp -a "$src" "$dst"
+    fi
 }
 
 adapt_home_path() {
@@ -130,7 +136,7 @@ while IFS= read -r -d '' src; do
     rel="${src#"$REPO_DIR/home/"}"
     dst="$HOME/$rel"
     backup_and_copy "$src" "$dst"
-done < <(find "$REPO_DIR/home" -type f -print0 | sort -z)
+done < <(find "$REPO_DIR/home" \( -type f -o -type l \) -print0 | sort -z)
 
 # Ensure script executables keep +x
 for script in \
